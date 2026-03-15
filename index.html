@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danillo Gomes – Advogado Trabalhista | Justiça e Direitos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-primaria: #1a1a1a;
+            --cor-secundaria: #d4af37;
+            --cor-acento: #2c2c2c;
+            --cor-texto: #e8e8e8;
+            --cor-texto-escuro: #1a1a1a;
+            --cor-background: #0a0a0a;
+            --cor-card: #1e1e1e;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Space Grotesk', sans-serif;
+            --font-serif: 'Cormorant Garamond', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--cor-background);
+            color: var(--cor-texto);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        body.loading {
+            overflow: hidden;
+        }
+
+        #cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--cor-secundaria);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            mix-blend-mode: difference;
+        }
+
+        #cursor.hover {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(212, 175, 55, 0.3);
+        }
+
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--cor-background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-text {
+            font-family: var(--font-display);
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--cor-secundaria);
+            letter-spacing: 0.1em;
+            overflow: hidden;
+        }
+
+        .loading-text span {
+            display: inline-block;
+            opacity: 0;
+            animation: revealLetter 0.1s forwards;
+        }
+
+        @keyframes revealLetter {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 60px;
+            z-index: 1000;
+            transition: background-color 0.4s, padding 0.4s;
+        }
+
+        header.scrolled {
+            background-color: rgba(26, 26, 26, 0.95);
+            padding: 20px 60px;
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--cor-secundaria);
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cor-texto);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--cor-secundaria);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        #hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            overflow: hidden;
+        }
+
+        #particles-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--cor-secundaria);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 140px;
+            font-weight: 900;
+            line-height: 0.95;
+            margin-bottom: 40px;
+            color: var(--cor-texto);
+        }
+
+        .hero-description {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            max-width: 600px;
+            line-height: 1.6;
+            color: var(--cor-texto);
+            opacity: 0.9;
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 25px 60px;
+            background: var(--cor-secundaria);
+            color: var(--cor-texto-escuro);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        section {
+            padding: 150px 60px;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 80px;
+            font-weight: 900;
+            margin-bottom: 80px;
+            line-height: 1.1;
+        }
+
+        #sobre {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .sobre-content {
+            position: relative;
+        }
+
+        .sobre-text {
+            font-size: 22px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .sobre-text.large {
+            font-family: var(--font-serif);
+            font-size: 36px;
+            line-height: 1.5;
+            color: var(--cor-secundaria);
+            margin-bottom: 50px;
+        }
+
+        .sobre-decorative {
+            position: absolute;
+            top: -50px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        #servicos {
+            background: var(--cor-background);
+        }
+
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .servico-card {
+            background: var(--cor-card);
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .servico-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--cor-secundaria);
+            transition: height 0.5s;
+        }
+
+        .servico-card:hover::before {
+            height: 100%;
+        }
+
+        .servico-numero {
+            font-family: var(--font-display);
+            font-size: 100px;
+            font-weight: 900;
+            color: rgba(212, 175, 55, 0.1);
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            line-height: 1;
+        }
+
+        .servico-titulo {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--cor-secundaria);
+        }
+
+        .servico-descricao {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--cor-texto);
+            opacity: 0.8;
+        }
+
+        #numeros {
+            background: var(--cor-secundaria);
+            color: var(--cor-texto-escuro);
+        }
+
+        .numeros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-top: 80px;
+        }
+
+        .numero-item {
+            text-align: center;
+        }
+
+        .numero-valor {
+            font-family: var(--font-display);
+            font-size: 120px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .numero-label {
+            font-size: 18px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        #depoimentos {
+            background: #0f0f0f;
+        }
+
+        .depoimentos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 50px;
+            margin-top: 80px;
+        }
+
+        .depoimento {
+            background: var(--cor-card);
+            padding: 50px;
+            position: relative;
+            border-left: 4px solid var(--cor-secundaria);
+        }
+
+        .depoimento-texto {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .depoimento-autor {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--cor-secundaria);
+            letter-spacing: 0.1em;
+        }
+
+        .depoimento-cargo {
+            font-size: 14px;
+            opacity: 0.6;
+            margin-top: 5px;
+        }
+
+        #cta-final {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            text-align: center;
+            padding: 200px 60px;
+        }
+
+        .cta-final-title {
+            font-family: var(--font-display);
+            font-size: 100px;
+            font-weight: 900;
+            margin-bottom: 50px;
+            line-height: 1.1;
+        }
+
+        .cta-final-subtitle {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            margin-bottom: 60px;
+            opacity: 0.8;
+        }
+
+        footer {
+            background: var(--cor-primaria);
+            padding: 80px 60px 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 60px;
+        }
+
+        .footer-sobre h3 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--cor-secundaria);
+        }
+
+        .footer-sobre p {
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+
+        .footer-links h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--cor-secundaria);
+            letter-spacing: 0.1em;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--cor-texto);
+            text-decoration: none;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--cor-secundaria);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            opacity: 0.6;
+            font-size: 14px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                cursor: auto;
+            }
+
+            #cursor {
+                display: none;
+            }
+
+            header {
+                padding: 20px 30px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            #hero {
+                padding: 0 30px;
+            }
+
+            .hero-title {
+                font-size: 60px;
+            }
+
+            .hero-description {
+                font-size: 20px;
+            }
+
+            section {
+                padding: 80px 30px;
+            }
+
+            .section-title {
+                font-size: 50px;
+            }
+
+            #sobre {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .sobre-text.large {
+                font-size: 24px;
+            }
+
+            .servicos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .depoimentos-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .cta-final-title {
+                font-size: 50px;
+            }
+
+            .numero-valor {
+                font-size: 70px;
+            }
+        }
+    </style>
+</head>
+<body class="loading">
+    <div id="cursor"></div>
+    
+    <div id="loading-screen">
+        <div class="loading-text" id="loading-text"></div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">DANILLO GOMES</div>
+            <ul class="nav-links">
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#numeros">Resultados</a></li>
+                <li><a href="#depoimentos">Depoimentos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <canvas id="particles-canvas"></canvas>
+        <div class="hero-content">
+            <div class="hero-subtitle" data-parallax="2">Advocacia Trabalhista</div>
+            <h1 class="hero-title" id="scramble-title" data-parallax="1"></h1>
+            <p class="hero-description" data-parallax="1.5">
+                Especializado em defender seus direitos com expertise, dedicação e compromisso com a justiça. Mais de uma década transformando vidas através da advocacia trabalhista.
+            </p>
+            <a href="#contato" class="cta-button magnetic-btn" data-parallax="2">Agende uma Consulta</a>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <div class="sobre-content reveal">
+            <h2 class="section-title">Compromisso<br>com a Justiça</h2>
+        </div>
+        <div class="sobre-text-content reveal">
+            <p class="sobre-text large">
+                Fazer justiça e lutar por direitos não é apenas uma profissão, é uma missão.
+            </p>
+            <p class="sobre-text">
+                Com formação sólida e experiência consolidada em direito trabalhista, atuo incansavelmente na defesa dos direitos de trabalhadores e empresas, buscando sempre soluções justas e eficazes para cada caso.
+            </p>
+            <p class="sobre-text">
+                Minha abordagem combina conhecimento técnico profundo, estratégia jurídica refinada e atendimento humanizado, garantindo que cada cliente receba não apenas representação legal de excelência, mas também o suporte necessário em momentos desafiadores.
+            </p>
+            <div class="sobre-decorative"></div>
+        </div>
+    </section>
+
+    <section id="servicos">
+        <h2 class="section-title reveal">Áreas de<br>Atuação</h2>
+        <div class="servicos-grid">
+            <div class="servico-card reveal tilt-card" data-delay="0">
+                <span class="servico-numero">01</span>
+                <h3 class="servico-titulo">Direitos Trabalhistas</h3>
+                <p class="servico-descricao">
+                    Defesa completa em ações envolvendo verbas rescisórias, horas extras, adicional noturno, férias proporcionais e demais direitos assegurados pela CLT.
+                </p>
+            </div>
+            <div class="servico-card reveal tilt-card" data-delay="100">
+                <span class="servico-numero">02</span>
+                <h3 class="servico-titulo">Acidentes de Trabalho</h3>
+                <p class="servico-descricao">
+                    Assessoria especializada em casos de acidentes de trabalho e doenças ocupacionais, garantindo indenizações e direitos previdenciários.
+                </p>
+            </div>
+            <div class="servico-card reveal tilt-card" data-delay="200">
+                <span class="servico-numero">03</span>
+                <h3 class="servico-titulo">Assédio Moral e Sexual</h3>
+                <p class="servico-descricao">
+                    Atuação firme em casos de assédio no ambiente de trabalho, protegendo a dignidade e garantindo reparação integral dos danos sofridos.
+                </p>
+            </div>
+            <div class="servico-card reveal tilt-card" data-delay="0">
+                <span class="servico-numero">04</span>
+                <h3 class="servico-titulo">Consultoria Preventiva</h3>
+                <p class="servico-descricao">
+                    Orientação jurídica para empresas visando conformidade trabalhista, prevenção de passivos e estruturação de políticas internas.
+                </p>
+            </div>
+            <div class="servico-card reveal tilt-card" data-delay="100">
+                <span class="servico-numero">05</span>
+                <h3 class="servico-titulo">Negociações e Acordos</h3>
+                <p class="servico-descricao">
+                    Mediação estratégica em conflitos trabalhistas, buscando soluções equilibradas que preservem os interesses de todas as partes.
+                </p>
+            </div>
+            <div class="servico-card reveal tilt-card" data-delay="200">
+                <span class="servico-numero">06</span>
+                <h3 class="servico-titulo">Gestão Administrativa</h3>
+                <p class="servico-descricao">
+                    Gerenciamento administrativo e financeiro de processos trabalhistas, garantindo eficiência, transparência e melhores resultados.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="numeros">
+        <h2 class="section-title reveal" style="color: var(--cor-texto-escuro);">Resultados que<br>Falam por Si</h2>
+        <div class="numeros-grid">
+            <div class="numero-item reveal" data-delay="0">
+                <div class="numero-valor" data-count="850">0</div>
+                <div class="numero-label">Casos Vencidos</div>
+            </div>
+            <div class="numero-item reveal" data-delay="100">
+                <div class="numero-valor" data-count="12">0</div>
+                <div class="numero-label">Anos de Experiência</div>
+            </div>
+            <div class="numero-item reveal" data-delay="200">
+                <div class="numero-valor" data-count="98">0</div>
+                <div class="numero-label">% Satisfação</div>
+            </div>
+            <div class="numero-item reveal" data-delay="300">
+                <div class="numero-valor" data-count="1500">0</div>
+                <div class="numero-label">Clientes Atendidos</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="depoimentos">
+        <h2 class="section-title reveal">Palavra de<br>Quem Confia</h2>
+        <div class="depoimentos-container">
+            <div class="depoimento reveal" data-delay="0">
+                <p class="depoimento-texto">
+                    "Profissional extremamente competente e dedicado. Dr. Danillo conduziu meu processo com maestria, conquistando todos os direitos que me eram devidos. Sua atenção e transparência fizeram toda a diferença em um momento difícil."
+                </p>
+                <div class="depoimento-autor">Maria Helena Santos</div>
+                <div class="depoimento-cargo">Assistente Administrativa</div>
+            </div>
+            <div class="depoimento reveal" data-delay="100">
+                <p class="depoimento-texto">
+                    "Contratei o escritório para uma consultoria preventiva e o resultado superou todas as expectativas. As orientações recebidas nos ajudaram a evitar problemas futuros e a estabelecer práticas trabalhistas mais justas."
+                </p>
+                <div class="depoimento-autor">Roberto Oliveira</div>
+                <div class="depoimento-cargo">Diretor de RH</div>
+            </div>
+            <div class="depoimento reveal" data-delay="200">
+                <p class="depoimento-texto">
+                    "Excelente advogado! Conseguiu reverter uma situação que parecia impossível. Sua estratégia jurídica foi brilhante e o acompanhamento, impecável. Recomendo sem reservas."
+                </p>
+                <div class="depoimento-autor">Carlos Eduardo Lima</div>
+                <div class="depoimento-cargo">Técnico Industrial</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta-final">
+        <h2 class="cta-final-title reveal">Vamos Lutar pelos<br>Seus Direitos?</h2>
+        <p class="cta-final-subtitle reveal">Agende uma consulta e descubra como podemos ajudá-lo.</p>
+        <a href="#contato" class="cta-button magnetic-btn reveal">Entre em Contato</a>
+    </section>
+
+    <footer id="contato">
+        <div class="footer-content">
+            <div class="footer-sobre">
+                <h3>Danillo Gomes</h3>
+                <p>Advogado especializado em Direito Trabalhista, comprometido em fazer justiça e defender seus direitos com excelência e dedicação.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Endereços</h4>
+                <ul>
+                    <li>Av. Dom Luís, 1200, Sala 811</li>
+                    <li>Pátio Dom Luís – Torre Business</li>
+                    <li>Aldeota - Fortaleza/CE</li>
+                    <li style="margin-top: 20px;">Av. Tristão Gonçalves, 959</li>
+                    <li>Sala 207 - Condomínio Jurídico</li>
+                    <li>Centro - Fortaleza/CE</li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contato</h4>
+                <ul>
+                    <li>Atendimento hora marcada</li>
+                    <li style="margin-top: 20px;"><a href="#contato">Agende sua Consulta</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Danillo Gomes - Advogado Trabalhista. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // CURSOR CUSTOMIZADO
+        const cursor = document.getElementById('cursor');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.15;
+            cursorY += (mouseY - cursorY) * 0.15;
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        const hoverElements = document.querySelectorAll('a, button, .servico-card, .magnetic-btn');
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // LOADING SCREEN COM REVEAL
+        const loadingText = document.getElementById('loading-text');
+        const text = 'DANILLO GOMES';
+        text.split('').forEach((char, i) => {
+            const span = document.createElement('span');
+            span.textContent = char === ' ' ? '\u00A0' : char;
+            span.style.animationDelay = `${i * 0.08}s`;
+            span.style.transform = 'translateY(20px)';
+            loadingText.appendChild(span);
+        });
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading-screen').classList.add('hidden');
+                document.body.classList.remove('loading');
+            }, 1500);
+        });
+
+        // HEADER SCROLL
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // CANVAS PARTICULAS
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 100;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = Math.random() * 2 + 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(212, 175, 55, 0.5)';
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(212, 175, 55, ${0.2 * (1 - distance / 150)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // TEXTO SCRAMBLE
+        const scrambleElement = document.getElementById('scramble-title');
+        const finalText = 'JUSTIÇA\nTRABALHISTA';
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        let iteration = 0;
+
+        function scrambleText() {
+            scrambleElement.innerHTML = finalText
+                .split('')
+                .map((char, index) => {
+                    if (char === '\n') return '<br>';
+                    if (index < iteration) {
+                        return char;
+                    }
+                    return chars[Math.floor(Math.random() * chars.length)];
+                })
+                .join('');
+
+            iteration += 1 / 3;
+
+            if (iteration >= finalText.replace('\n', '').length) {
+                clearInterval(scrambleInterval);
+                scrambleElement.innerHTML = finalText.replace('\n', '<br>');
+            }
+        }
+
+        const scrambleInterval = setInterval(scrambleText, 50);
+
+        // PARALLAX SCROLL
+        const parallaxElements = document.querySelectorAll('[data-parallax]');
+        
+        function parallaxScroll() {
+            const scrolled = window.pageYOffset;
+            parallaxElements.forEach(el => {
+                const speed = el.getAttribute('data-parallax');
+                const yPos = -(scrolled * speed / 10);
+                el.style.transform = `translateY(${yPos}px)`;
+            });
+        }
+
+        window.addEventListener('scroll', parallaxScroll);
+
+        // REVEAL CINEMATOGRAFICO
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.getAttribute('data-delay') || 0;
+                    setTimeout(() => {
+                        entry.target.classList.add('active');
+                    }, delay);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // MAGNETIC BUTTONS
+        const magneticButtons = document.querySelectorAll('.magnetic-btn');
+
+        magneticButtons.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        // SMOOTH SCROLL
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const targetPosition = target.offsetTop - 100;
+                    const startPosition = window.pageYOffset;
+                    const distance = targetPosition - startPosition;
+                    const duration = 1200;
+                    let start = null;
+
+                    function smoothScrollAnimation(currentTime) {
+                        if (start === null) start = currentTime;
+                        const timeElapsed = currentTime - start;
+                        const run = easeInOutCubic(timeElapsed, startPosition, distance, duration);
+                        window.scrollTo(0, run);
+                        if (timeElapsed < duration) requestAnimationFrame(smoothScrollAnimation);
+                    }
+
+                    function easeInOutCubic(t, b, c, d) {
+                        t /= d / 2;
+                        if (t < 1) return c / 2 * t * t * t + b;
+                        t -= 2;
+                        return c / 2 * (t * t * t + 2) + b;
+                    }
+
+                    requestAnimationFrame(smoothScrollAnimation);
+                }
+            });
+        });
+
+        // CONTADOR ANIMADO
+        const numberElements = document.querySelectorAll('[data-count]');
+        const numberObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    entry.target.classList.add('counted');
+                    const target = parseInt(entry.target.getAttribute('data-count'));
+                    const duration = 2000;
+                    const increment = target / (duration / 16);
+                    let current = 0;
+
+                    const counter = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            entry.target.textContent = target.toLocaleString('pt-BR');
+                            clearInterval(counter);
+                        } else {
+                            entry.target.textContent = Math.floor(current).toLocaleString('pt-BR');
+                        }
+                    }, 16);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        numberElements.forEach(el => numberObserver.observe(el));
+
+        // 3D TILT CARDS
+        const tiltCards = document.querySelectorAll('.tilt-card');
+
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+            });
+        });
+
+        // Disable heavy animations on mobile
+        if (window.innerWidth <= 768) {
+            tiltCards.forEach(card => {
+                card.style.transform = 'none';
+            });
+            parallaxElements.forEach(el => {
+                el.style.transform = 'none';
+            });
+        }
+    </script>
+</body>
+</html>
+```
+</body>
+</html>
